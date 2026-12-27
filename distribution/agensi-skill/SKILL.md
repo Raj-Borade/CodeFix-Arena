@@ -5,6 +5,12 @@ description: Structured, test-driven debugging, refactoring, and multi-file code
 
 # CodeFix Arena
 
+## What this skill does
+
+- Diagnoses Python and Java bugs and proposes focused, testable repairs.
+- Refactors code while preserving existing interfaces and behavior.
+- Coordinates multi-file changes and verifies them with the project's existing tests or build tools.
+
 Use this skill to perform disciplined software repairs in the user's existing workspace. It adapts the CodeFix Arena workflow—inspect, understand, change, execute, evaluate, report—to coding agents that already have repository and terminal tools.
 
 ## Operating rules
