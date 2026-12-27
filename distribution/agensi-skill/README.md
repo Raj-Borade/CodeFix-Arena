@@ -1,29 +1,34 @@
 # CodeFix Arena — Agent Skill
 
-A text-only coding-agent skill that brings the CodeFix Arena repair workflow to agents with repository and terminal access.
+A text-only coding-agent workflow for structured software repair.
+
+## What it does
+
+- Diagnoses bugs in existing Python and Java projects.
+- Guides behavior-preserving refactoring.
+- Coordinates multi-file changes and verification.
 
 ## Package contents
 
-- SKILL.md — skill metadata and main workflow.
+- SKILL.md — required skill metadata and main workflow.
 - references/ — language-specific and cross-file repair guidance.
-- examples/ — illustrative task briefs; these are examples, not executable tests.
+- examples/ — illustrative task briefs, not executable tests.
 
-## Compatibility model
+## Compatibility
 
-The skill delegates repository access, editing, and command execution to the host agent. It does not require an OpenAI API key, a separate inference server, or the original CodeFix Arena runtime.
+The skill delegates repository access, editing, and command execution to the host agent. The host agent must be able to inspect files and edit files; terminal access is needed for execution-based verification. It does not require a separate inference server or API key.
 
-It is suitable for coding agents that can inspect files, edit files, and optionally run project commands. Exact installation and publication steps depend on the marketplace's current creator requirements.
+This package does not include the CodeFix Arena benchmark tasks, reward grader, server, Docker runtime, or automated scoring loop. Do not represent its ordinary use as a scored benchmark run.
 
-## Important distinction
+## Packaging for submission
 
-This is not the full CodeFix Arena OpenEnv environment. It does not contain the benchmark task templates, reward grader, FastAPI/Gradio server, Docker runtime, or automated scoring loop. The full engine remains a separate distribution.
+Create a ZIP from the **contents of this directory**, not from the parent directory. The ZIP's top level must contain SKILL.md, references/, examples/, and this README.md. Do not nest the files under an extra distribution/agensi-skill/ directory inside the ZIP.
 
-## Local review checklist
+Keep the submission text-only and within the marketplace's current file-count and size limits. Do not add executable binaries, secrets, external download instructions, or links that direct buyers off the marketplace.
 
-Before uploading this directory as a ZIP:
+## Before publishing
 
-1. Confirm the marketplace currently accepts the SKILL.md frontmatter used here.
-2. Review all files for accuracy and branding.
-3. Test the workflow manually in each target coding agent.
-4. Do not add executable scripts or binaries unless the marketplace explicitly permits them.
-5. Do not add a licence file until the repository's existing licensing intent and third-party notices have been reviewed.
+1. Confirm the marketplace's current frontmatter and upload requirements.
+2. Test the workflow manually in the coding agent(s) you intend to support.
+3. Review the listing claims so every advertised capability is actually present.
+4. Resolve the project's licensing intent before adding or asserting a licence.
